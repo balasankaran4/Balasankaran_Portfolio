@@ -1,0 +1,230 @@
+.projects-head,
+.filter-row,
+.view-switch,
+.project-bottom,
+.slider-controls,
+.project-bottom > * {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.projects-head {
+  justify-content: space-between;
+}
+.projects-head p {
+  max-width: 600px;
+  margin-top: 14px;
+}
+@media (min-width: 1101px) {
+  .projects-head {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 16px 40px;
+    margin-bottom: 34px;
+  }
+  .projects-head > :first-child {
+    grid-row: span 2;
+  }
+  .projects-head .view-switch {
+    justify-self: end;
+  }
+  .projects-head .filter-row {
+    margin: 0;
+    justify-content: flex-end;
+    max-width: 610px;
+    justify-self: end;
+  }
+}
+@media (max-width: 1100px) {
+  .projects-head .filter-row {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+.view-switch {
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 15px;
+  background: var(--secondary);
+  gap: 4px;
+}
+.view-switch button,
+.filter-row button,
+.slider-controls button,
+.modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--body);
+  border-radius: 11px;
+  min-height: 44px;
+  padding: 8px 15px;
+}
+.filter-row {
+  margin: 30px 0 24px;
+  gap: 10px;
+}
+.filter-row button,
+.slider-controls button,
+.modal-close {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.projects button[aria-pressed='true'] {
+  background: #244998;
+  border-color: #5782f1;
+  color: #fff;
+}
+.projects button[aria-pressed='false']:hover,
+.slider-controls button:enabled:hover {
+  background: #1b3056;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.project-card,
+.project-modal {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 21px;
+  overflow: clip;
+}
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+.project-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.project-bottom a {
+  position: relative;
+}
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: #608ddd99;
+}
+.project-art {
+  display: block;
+  aspect-ratio: 16/9;
+  width: 100%;
+  font-family: var(--mono);
+  background: radial-gradient(ellipse, color-mix(in srgb, currentColor 19%, #101936), #090f23);
+}
+.project-content,
+.modal-content {
+  padding: clamp(18px, 2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+}
+.project-bottom {
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+  padding-top: 10px;
+  gap: 4px 14px;
+}
+.project-bottom > *,
+.modal-content a {
+  color: #7fe6ff;
+  font-weight: 650;
+  font-size: 15px;
+  min-height: 44px;
+  gap: 5px;
+}
+.project-end {
+  text-align: right;
+  color: var(--muted);
+  font: 13px var(--mono);
+  margin-top: 20px;
+}
+.list-view,
+.slider-view {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 761px) {
+  :is(.list-view, .slider-view) .project-card {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    align-items: center;
+  }
+  .slider-view .project-card {
+    grid-template-columns: 50% minmax(0, 1fr);
+  }
+}
+.slider-controls {
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+.slider-controls button,
+.modal-close {
+  padding: 0;
+  width: 44px;
+}
+.project-modal {
+  width: min(660px, 94%);
+  max-height: 90svh;
+  padding: 0;
+  overflow-y: auto;
+  color: white;
+  overscroll-behavior: contain;
+}
+.project-modal::backdrop {
+  background: #020618d9;
+  backdrop-filter: blur(10px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.modal-content h2 {
+  font-size: clamp(28px, 4vw, 40px);
+}
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+@media (max-width: 1100px) {
+  .project-grid.grid-view {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .project-grid.grid-view {
+    grid-template-columns: 1fr;
+  }
+  .list-view .project-art {
+    width: 46%;
+    margin: 18px 18px 0;
+    border-radius: 10px;
+  }
+  .view-switch button,
+  .filter-row button {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .view-switch {
+    margin-top: 10px;
+  }
+  .filter-row {
+    margin: 20px 0;
+  }
+}
+@media (max-width: 370px) {
+  .view-switch button {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+}

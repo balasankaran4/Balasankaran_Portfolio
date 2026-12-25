@@ -1,0 +1,1 @@
+Place the original `profile.png` here. Do not use a generated or stock portrait as Balasankaran's photo. Project-specific screenshots may go in `projects/`, certificate scans in `certificates/`, and volunteering photos in `volunteering/`.
