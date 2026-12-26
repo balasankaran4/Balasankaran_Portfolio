@@ -13,13 +13,10 @@
   background: radial-gradient(ellipse at 96% 0, #1f327044, transparent 64%), var(--secondary);
 }
 .section-kicker,
-.eyebrow,
 .exp-date,
 .education-card > span,
 .contact-email > span,
-.contact-bottom,
-.paper-foot,
-.paper-top {
+.contact-bottom {
   font: 500 13px/1.6 var(--mono);
   letter-spacing: 0.07em;
   color: #75dfff;
@@ -39,8 +36,6 @@
 .community-head,
 .education-bottom,
 .contact-bottom,
-.paper-foot,
-.paper-top,
 .skill-top,
 .copyright {
   display: flex;
@@ -60,7 +55,6 @@
 }
 .about-layout,
 .contact-layout,
-.research-layout,
 .education-grid,
 .skills-grid {
   display: grid;
@@ -73,8 +67,7 @@
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
 }
 .about-content > p,
-.contact-layout > div > p,
-.research-copy {
+.contact-layout > div > p {
   margin-bottom: 16px;
   font-size: 17px;
 }
@@ -157,8 +150,7 @@
 }
 .skill-group,
 .education-card,
-.contact-form,
-.paper-visual {
+.contact-form {
   border-radius: 20px;
   padding: clamp(22px, 2.2vw, 34px);
   background: linear-gradient(135deg, #142342, var(--card));
@@ -191,7 +183,6 @@
 .skill-tags,
 .chip-row,
 .tag-list,
-.research-actions,
 .footer-nav,
 .footer {
   display: flex;
@@ -251,36 +242,9 @@
   color: #94b9ff;
   margin: 5px 0 12px;
 }
-.research-layout h2,
 .contact-layout h2 {
   margin: 14px 0 20px;
 }
-.research-actions {
-  gap: 14px;
-}
-.paper-visual {
-  background:
-    radial-gradient(ellipse at 50% 40%, #25318088, transparent 60%),
-    linear-gradient(135deg, #132546, #111731);
-}
-.paper-glyph {
-  font: 800 clamp(68px, 7vw, 110px) var(--display);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #58daff;
-  margin: 16px 0 30px;
-}
-.paper-glyph b {
-  color: #b59aff;
-}
-.paper-glyph i {
-  height: 2px;
-  width: 50px;
-  transform: rotate(-60deg);
-  background: var(--gradient);
-}
-.paper-foot,
 .education-bottom,
 .contact-bottom,
 .copyright {
@@ -291,8 +255,18 @@
   letter-spacing: 0;
   gap: 8px;
 }
-.paper-foot {
-  overflow-wrap: anywhere;
+.achievement-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  color: var(--body);
+  font-size: clamp(16px, 1.5vw, 19px);
+}
+.achievement-list li {
+  padding: 14px 0 14px 6px;
+  border-top: 1px solid var(--line);
+}
+.achievement-list li::marker {
+  color: var(--cyan);
 }
 .cert-row,
 .community-item {
@@ -464,7 +438,6 @@
     gap: 12px;
   }
   .about-layout,
-  .research-layout,
   .contact-layout {
     gap: 4%;
   }
@@ -481,8 +454,7 @@
     max-width: 100%;
   }
   .about-layout,
-  .contact-layout,
-  .research-layout {
+  .contact-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
@@ -514,7 +486,6 @@
   .about-content > p,
   .about-content .lead,
   .contact-layout > div > p,
-  .research-copy,
   .section-heading > p,
   .community-head > p {
     font-size: 16px;
@@ -573,6 +544,7 @@
   gap: 14px;
 }
 .volunteer-photo {
+  position: relative;
   display: grid;
   align-items: end;
   isolation: isolate;
@@ -581,10 +553,9 @@
   border-radius: 18px;
   aspect-ratio: 4 / 3;
 }
-.volunteer-photo img, .volunteer-photo span {
-  grid-area: 1 / 1;
-}
 .volunteer-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;

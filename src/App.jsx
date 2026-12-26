@@ -1,11 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowUpRight,
-  Check,
   Code2,
-  Copy,
-  ExternalLink,
-  BookOpen,
   Orbit,
   CodeXml,
   BrainCircuit,
@@ -15,7 +11,7 @@ import {
   GitBranch,
 } from 'lucide-react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
-import { profile, skillGroups, experiences, cropAdvisoryRepository, cropAdvisoryRelease } from './content'
+import { profile, skillGroups, experiences } from './content'
 import './style.css'
 import Navigation, { Brand, Resume } from './components/Navigation'
 import { useMedia } from './useMedia'
@@ -42,8 +38,6 @@ function SkillIcon({ index }) {
 }
 function App() {
   const [motion, setMotion] = useState(() => localStorage.getItem('motion') === 'reduced')
-  const [copied, setCopied] = useState(false)
-  const timer = useRef()
   const prefersReduced = useMedia('(prefers-reduced-motion: reduce)')
   const reduced = motion || prefersReduced
   function toggleMotion() {
@@ -74,13 +68,6 @@ function App() {
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [reduced])
-  useEffect(() => () => clearTimeout(timer.current), [])
-  async function copy() {
-    await navigator.clipboard.writeText('10.1109/AIMLA67915.2026.11522553')
-    setCopied(true)
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setCopied(false), 1800)
-  }
   return (
     <>
       <a className="skip-link" href="#main">
@@ -112,9 +99,9 @@ function App() {
             </div>
             <div className="about-content reveal">
               <p className="lead">
-                I’m Balasankaran B, a Computer Science and Business Systems undergraduate at K.S.
-                Rangasamy College of Technology, with an interest in AI, software development and
-                immersive technologies.
+                I’m Balasankaran B, a third-year Computer Science and Business Systems undergraduate
+                at K.S. Rangasamy College of Technology, focused on AI solutions and software
+                development.
               </p>
               <p>
                 My work combines machine learning, full-stack development and Unity-based applications to
@@ -143,7 +130,7 @@ function App() {
                 {[
                   ['05', 'Core projects'],
                   ['02', 'Internships'],
-                  ['01', 'IEEE publication'],
+                  ['03', 'Achievements'],
                   ['03', 'Certifications'],
                 ].map(([v, l]) => (
                   <div key={l}>
@@ -227,71 +214,23 @@ function App() {
           </div>
         </section>
         <Projects />
-        <section className="section research" id="research">
-          <div className="section-kicker reveal">
-            <span>05 / RESEARCH</span>
-            <i />
-          </div>
-          <div className="research-layout reveal">
-            <div>
-              <p className="eyebrow">
-                <i /> IEEE AIMLA 2026
-              </p>
-              <h2>
-                Research that
-                <br />
-                meets the <em>field.</em>
-              </h2>
-              <p className="research-copy">
-                A publication exploring a location-aware approach to smart crop advisory, bringing
-                computer vision and geolocation into an agricultural context.
-              </p>
-              <div className="research-actions">
-                <a
-                  className="button primary"
-                  href="https://doi.org/10.1109/AIMLA67915.2026.11522553"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View publication <ExternalLink size={15} />
-                </a>
-                <button className="button quiet" onClick={copy}>
-                  {copied ? <Check size={15} /> : <Copy size={15} />}{' '}
-                  {copied ? 'DOI copied' : 'Copy DOI'}
-                </button>
-                <a className="button quiet" href={cropAdvisoryRepository} target="_blank" rel="noreferrer">
-                  GitHub repository <ExternalLink size={15} />
-                </a>
-                <a className="button quiet" href={cropAdvisoryRelease} target="_blank" rel="noreferrer">
-                  v1.0 release <ExternalLink size={15} />
-                </a>
-              </div>
-              <div className="research-actions">
-                <CertificateLink file="aimla-presentation.jpg" label="Presentation certificate" />
-                <CertificateLink file="aimla-participation.jpg" label="Participation certificate" />
-              </div>
-            </div>
-            <div className="paper-visual">
-              <div className="paper-top">
-                <span>IEEE AIMLA 2026</span>
-                <BookOpen />
-              </div>
-              <div className="paper-glyph">
-                <span>ND</span>
-                <i />
-                <b>VI</b>
-              </div>
-              <h3>AR-Based Smart Crop Advisory System Using CNN and Geolocation Algorithms</h3>
-              <div className="paper-foot">
-                <span>DOI</span>
-                <span>10.1109/AIMLA67915.2026.11522553</span>
-              </div>
-            </div>
-          </div>
-        </section>
         <section className="section achievements" id="achievements">
           <div className="section-kicker reveal">
-            <span>06 / ACHIEVEMENTS</span>
+            <span>05 / ACHIEVEMENTS</span>
+            <i />
+          </div>
+          <div className="section-heading reveal">
+            <h2>Hackathons and <em>community service.</em></h2>
+          </div>
+          <ul className="achievement-list reveal">
+            <li>Secured 7th place in a 5-hour hackathon conducted by Kongu Engineering College, Erode.</li>
+            <li>Semifinalist in Hack Verse 2.0, conducted by Karpagam College of Engineering, Coimbatore.</li>
+            <li>Received the Best Social Worker Award from Atchayam Trust for community service and social impact.</li>
+          </ul>
+        </section>
+        <section className="section certifications" id="certifications">
+          <div className="section-kicker reveal">
+            <span>06 / GLOBAL CERTIFICATIONS</span>
             <i />
           </div>
           <div className="section-heading reveal">
@@ -311,30 +250,27 @@ function App() {
                 'Oracle',
                 'October 2026',
               ],
-              [
-                '03',
-                'NPTEL — The Joy of Computing Using Python',
-                'NPTEL',
-                'October 2026 · Elite + Gold',
-              ],
+              ['03', 'NASSCOM: Digital Application Fundamentals – STEM', null, 'April 2026 · Gold'],
             ].map((a) => (
               <article className="cert-row reveal" key={a[0]}>
                 <span>{a[0]}</span>
                 <div>
                   <h3>{a[1]}</h3>
-                  <p>{a[2]}</p>
+                  {a[2] && <p>{a[2]}</p>}
                 </div>
-                <div className="cert-date">
-                  {a[3]}
-                  {a[0] === '01' && <CertificateLink file="github-copilot.jpg" label="View Copilot certificate" />}
-                  {a[0] === '02' && (
-                    <div className="certificate-previews">
-                      <CertificateLink file="oracle-certificate.png" label="View Oracle certificate" />
-                      <CertificateLink file="oracle-badge.jpg" label="View Oracle badge" />
-                    </div>
-                  )}
-                  {a[0] === '03' && <CertificateLink file="nptel-python.jpg" label="View NPTEL certificate" />}
-                </div>
+                {a[3] && (
+                  <div className="cert-date">
+                    {a[3]}
+                    {a[0] === '01' && <CertificateLink file="github-copilot.jpg" label="View Copilot certificate" />}
+                    {a[0] === '02' && (
+                      <div className="certificate-previews">
+                        <CertificateLink file="oracle-certificate.png" label="View Oracle certificate" />
+                        <CertificateLink file="oracle-badge.jpg" label="View Oracle badge" />
+                      </div>
+                    )}
+                    {a[0] === '03' && <CertificateLink file="nasscom-stem.png" label="View NASSCOM certificate" />}
+                  </div>
+                )}
               </article>
             ))}
           </div>
@@ -360,7 +296,7 @@ function App() {
                 <br />
                 and Business Systems
               </h3>
-              <p>K.S. Rangasamy College of Technology</p>
+              <p>K.S. Rangasamy College of Technology · Third year</p>
               <div className="education-bottom">
                 <span>Namakkal, Tamil Nadu</span>
                 <b>
@@ -379,7 +315,7 @@ function App() {
               <div className="education-bottom">
                 <span>Kallakurichi, Tamil Nadu</span>
                 <b>
-                  74<small>%</small>
+                  74<small>%</small> · 153 <small>cut-off</small>
                 </b>
               </div>
             </article>
@@ -387,16 +323,16 @@ function App() {
         </section>
         <section className="section community" id="community">
           <div className="section-kicker reveal">
-            <span>08 / COMMUNITY</span>
+            <span>08 / PARTICIPATION</span>
             <i />
           </div>
           <div className="community-head reveal">
             <h2>
-              Beyond
+              Learning and
               <br />
-              <em>technology.</em>
+              <em>giving back.</em>
             </h2>
-            <p>Showing up for people, sharing what I learn and making room for others to grow.</p>
+            <p>Workshops, student mentoring and community service.</p>
           </div>
           <div className="community-list">
             {[
@@ -416,7 +352,13 @@ function App() {
                 '03',
                 'Atchayam Trust',
                 'Volunteer',
-                'Supported roadside rescue, care, and rehabilitation for people experiencing homelessness.',
+                'Supported care and rehabilitation programs for people experiencing homelessness.',
+              ],
+              [
+                '04',
+                'VIT Vellore',
+                'Workshop',
+                'Participated in a workshop on AR/VR concepts, Unity and application development.',
               ],
             ].map((x) => (
               <article className="community-item reveal" key={x[1]}>
@@ -426,6 +368,26 @@ function App() {
                   <p>{x[3]}</p>
                 </div>
                 <b>{x[2]}</b>
+                {x[0] === '04' && (
+                  <div className="volunteer-gallery">
+                    {[
+                      ['headset', 'VR headset demo', { objectPosition: 'center 40%' }],
+                      ['group', 'Workshop participants', { objectFit: 'contain' }],
+                      ['controllers', 'Hands-on VR controls', { objectPosition: 'center 52%' }],
+                    ].map(([file, caption, framing]) => {
+                      const photo = `/images/volunteering/vit-workshop-${file}.jpg`
+                      return (
+                        <a key={file} className="volunteer-photo" href={photo} target="_blank" rel="noreferrer">
+                          <img src={photo} alt="" loading="lazy" style={framing} />
+                          <span>
+                            <small>VIT Vellore</small>
+                            {caption}
+                          </span>
+                        </a>
+                      )
+                    })}
+                  </div>
+                )}
                 {x[0] === '03' && (
                   <div className="volunteer-gallery">
                     {[
@@ -552,7 +514,7 @@ function App() {
           {assets.resume && <Resume />}
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
-          <a href="#research">Research</a>
+          <a href="#achievements">Achievements</a>
           <a href="#contact">Contact</a>
         </div>
         <button className="motion-toggle" aria-pressed={motion} onClick={toggleMotion}>

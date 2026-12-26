@@ -8,8 +8,8 @@ const links = [
   'Skills',
   'Experience',
   'Projects',
-  'Research',
   'Achievements',
+  'Certifications',
   'Contact',
 ]
 export const resumeUrl = '/resume/BALASANKARAN_Resume_new.pdf'
@@ -43,7 +43,7 @@ export default function Navigation({ resume }) {
       const current = sections
         .filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.36)
         .at(-1)?.id
-      setActive(['community', 'education'].includes(current) ? 'achievements' : current || 'home')
+      setActive(['community', 'education'].includes(current) ? 'certifications' : current || 'home')
       header.current.style.setProperty(
         '--progress',
         scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight),

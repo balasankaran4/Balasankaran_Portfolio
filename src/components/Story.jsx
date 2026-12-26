@@ -58,8 +58,7 @@ function Intro({ resume }) {
         Software Developer
       </p>
       <p className="hero-desc">
-        I build AI-powered applications, intelligent software solutions and immersive experiences using
-        machine learning, modern web technologies and Unity AR/VR.
+        I transform ideas into intelligent digital experiences by blending Artificial Intelligence, modern software development, and immersive Unity AR/VR technologies to solve real-world challenges.
       </p>
       <div className="hero-actions">
         <a href="#projects" className="button primary">

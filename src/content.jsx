@@ -18,7 +18,7 @@ export const projects = [
     status: 'Research published',
     tags: ['Unity', 'AR Foundation', 'ARCore', 'CSV', 'Geolocation'],
     description:
-      'Combined field coordinates with satellite data from CSV files to display crop conditions in augmented reality. Vegetation and moisture indices, including NDVI and NDMI, support field-specific irrigation guidance.',
+      'Combined field coordinates with satellite data from CSV files to display crop conditions in augmented reality. Used vegetation and moisture indices, including NDVI and NDMI, to present field-specific irrigation guidance.',
     visual: 'crop',
     link: 'https://doi.org/10.1109/AIMLA67915.2026.11522553',
     repository: cropAdvisoryRepository,
@@ -30,7 +30,7 @@ export const projects = [
     status: '',
     tags: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
     description:
-      'A web application that analyzes code and displays each execution step so learners can trace how an algorithm runs.',
+      'Built a web application that analyzes code and displays each execution step so learners can trace how an algorithm runs.',
     visual: 'code',
     demo: 'https://ai-code-visuallizer-ai7m.vercel.app/',
   },
@@ -40,7 +40,7 @@ export const projects = [
     status: '',
     tags: ['Python', 'FastAPI', 'React.js', 'Hermes Agent', 'Gemini API', 'Whisper'],
     description:
-      'An AI-powered system to analyze presentation slides and speech, generate adaptive viva questions and provide personalized performance feedback.',
+      'Developed an AI-powered system that analyzes presentation slides and speech, generates adaptive viva questions, and provides personalized performance feedback.',
     visual: 'judge',
   },
   {
@@ -49,7 +49,7 @@ export const projects = [
     status: '',
     tags: ['Unity 3D', 'C#', 'Computer Vision'],
     description:
-      'A 3D simulation for optical beam alignment and mobile receiver tracking using beacon detection, automated pan-tilt control and real-time data collection.',
+      'Built a 3D simulation for optical beam alignment and mobile receiver tracking using beacon detection, automated pan-tilt control, and real-time data collection.',
     visual: 'fsoc',
     video: 'https://youtu.be/YfBGmg_gpk4',
     notebook: 'https://colab.research.google.com/drive/1JbMnyuMHgbDEHz8o8SPV_IIKavYprax_?usp=drive_link',
@@ -60,7 +60,7 @@ export const projects = [
     status: 'In progress',
     tags: ['React.js', 'Vite', 'JavaScript', 'Blender'],
     description:
-      'A bilingual frontend featuring interactive 3D temple exploration, historical timelines and a digital library for Tiruchengode’s cultural heritage.',
+      'Developing a bilingual frontend featuring interactive 3D temple exploration, historical timelines, and a digital library for Tiruchengode’s cultural heritage.',
     visual: 'heritage',
   },
   {
@@ -99,7 +99,7 @@ export const experiences = [
     role: 'Process Mining Virtual Intern',
     org: 'AICTE–EduSkills and Celonis',
     date: 'Jul 2025 — Sep 2025',
-    body: 'Prepared event logs and visualized process flows in Celonis. Compared observed workflows with expected steps to identify deviations and investigate performance bottlenecks.',
+    body: 'Prepared event logs and visualized process flows using Celonis. Compared actual workflows with expected process steps to identify deviations and investigate performance bottlenecks.',
     tags: ['Celonis', 'Process mining', 'Data analysis', 'Workflow analysis'],
   },
 ]
@@ -114,7 +114,7 @@ export const scenes = [
         <em>in action.</em>
       </>
     ),
-    body: 'I develop AI-powered applications that analyse information, support decision-making and solve practical problems.',
+    body: 'I transform complex data into intelligent AI-powered solutions that drive smarter decisions and solve real-world challenges',
     chips: ['Python', 'Machine learning', 'Gemini API', 'Whisper'],
     kind: 'ai',
   },
@@ -127,7 +127,7 @@ export const scenes = [
         <em>digital solutions.</em>
       </>
     ),
-    body: 'I build interactive web applications and software systems that turn complex processes into intuitive experiences.',
+    body: 'I craft interactive web applications and innovative software solutions that transform complex workflows into seamless, intuitive digital experiences.',
     chips: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Java'],
     kind: 'software',
   },

@@ -87,8 +87,7 @@
   max-width: 570px;
   line-height: 1.68;
 }
-.hero-actions,
-.research-actions {
+.hero-actions {
   gap: 14px;
   margin-top: clamp(20px, 3.4vh, 34px);
   flex-wrap: wrap;
