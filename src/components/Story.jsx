@@ -276,7 +276,7 @@ export default function Story({ resume, reduced }) {
                 </Suspense>
               </VisualBoundary>
             )}
-            <div className="badges">
+            <div className={reduced ? 'badges' : 'badges badges-animated'}>
               <img src="/images/profile.png" alt="" className="portrait" />
               {badges.map(([Icon, name, stack]) => (
                 <div className="hero-badge" key={name}>

@@ -148,11 +148,11 @@
   pointer-events: none;
 }
 .portrait {
-  width: 74%;
-  height: 85%;
+  width: 81%;
+  height: 91%;
   position: absolute;
-  left: 13%;
-  bottom: 7%;
+  left: 9.5%;
+  bottom: 6%;
   object-fit: contain;
   mask-image: linear-gradient(#000 80%, transparent);
 }
@@ -208,6 +208,27 @@
 }
 .hero-badge:nth-of-type(3) svg {
   color: #bd9aff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .badges-animated .hero-badge {
+    animation: hero-badge-float 4s ease-in-out infinite alternate;
+  }
+  .badges-animated .hero-badge:nth-of-type(2) {
+    animation-duration: 4.8s;
+    animation-delay: -3.2s;
+  }
+  .badges-animated .hero-badge:nth-of-type(3) {
+    animation-duration: 5.4s;
+    animation-delay: -1.8s;
+  }
+}
+@keyframes hero-badge-float {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: translateY(-6px);
+  }
 }
 @container (max-width:490px) {
   .hero-badge {
